@@ -59,9 +59,14 @@ h2{font-family:var(--display);font-weight:400;font-size:23px;margin:0 0 4px;colo
   35%{transform:scaleY(1.14) scaleX(.93);opacity:1}
   70%{transform:scaleY(.94) scaleX(1.04);opacity:.9}}
 
-.plaque{display:flex;align-items:center;gap:11px;justify-content:center;margin:12px 0 2px;color:var(--saffron-deep)}
-.plaque .line{height:2px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,rgba(232,163,23,.75),transparent)}
-.plaque span{font-family:var(--display);font-size:14px;white-space:nowrap}
+.mazal{margin:14px 0 4px;padding:13px 18px 15px;border-radius:18px;max-width:340px;
+  background:linear-gradient(180deg,rgba(232,163,23,.2),rgba(232,163,23,.05));
+  border:2px solid rgba(232,163,23,.55);box-shadow:0 4px 16px rgba(232,163,23,.18)}
+.rings{display:block;margin:0 auto 4px}
+.mazal-top{font-family:var(--display);font-size:17.5px;margin:0;color:var(--ink);line-height:1.3}
+.mazal-num{margin:7px 0 0;font-family:var(--display);font-size:40px;line-height:1;color:var(--ink)}
+.mazal-label{margin:3px 0 0;font:700 12.5px var(--body);letter-spacing:.1em;color:var(--saffron-deep)}
+.mazal-sub{margin:8px 0 0;font:600 13.5px var(--body);color:var(--ink-soft);line-height:1.5}
 
 /* ===== לוחות ===== */
 .pane{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
@@ -203,14 +208,15 @@ details.rules b{color:var(--ink)}
 
       <p class="kicker">נר רביעי · חנוכה תשפ״ז</p>
       <h1>אליאס מימון</h1>
-      <div class="plaque">
-        <i class="line"></i>
-        <svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true">
-          <circle cx="11" cy="8" r="6" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-          <circle cx="19" cy="8" r="6" fill="none" stroke="#f7d78f" stroke-width="1.6"/>
+      <div class="mazal">
+        <svg class="rings" width="46" height="24" viewBox="0 0 46 24" aria-hidden="true">
+          <circle cx="18" cy="12" r="9" fill="none" stroke="#b9780a" stroke-width="2"/>
+          <circle cx="28" cy="12" r="9" fill="none" stroke="#e8a317" stroke-width="2"/>
         </svg>
-        <span>ויום נישואין לסבא וסבתא</span>
-        <i class="line"></i>
+        <p class="mazal-top">מזל טוב לסבא יוסף ולסבתא ציפי</p>
+        <p class="mazal-num">44</p>
+        <p class="mazal-label">שנות נישואין</p>
+        <p class="mazal-sub">התכנסנו כאן כולנו לחגוג ולשמוח איתכם</p>
       </div>
       <p class="sub center" style="max-width:380px">מסבירים במילים, מנחשים מהר, ומגלים כמה המשפחה הזאת מכירה את עצמה</p>
     </div>
@@ -237,8 +243,9 @@ details.rules b{color:var(--ink)}
     </div>
 
     <div class="pane">
-      <div class="lbl">מספר סבבים</div>
+      <div class="lbl">אורך המשחק</div>
       <div class="seg" id="segRounds"></div>
+      <p class="sub" id="roundsHint" style="margin-top:10px"></p>
     </div>
 
     <div class="pane">
@@ -351,7 +358,7 @@ details.rules b{color:var(--ink)}
     <h1 id="winTeam"></h1>
     <p class="sub" id="winPts" style="margin-top:2px"></p>
     <div id="winList" style="margin-top:20px;text-align:right"></div>
-    <p class="footnote">חנוכה שמח למשפחת מימון, ומזל טוב לסבא וסבתא</p>
+    <p class="footnote">חנוכה שמח למשפחת מימון, ומזל טוב לסבא יוסף ולסבתא ציפי על 44 שנות נישואין</p>
   </div>
   <div class="toolbar">
     <button class="btn gold small" id="again">שוב, אותן קבוצות</button>
@@ -376,6 +383,7 @@ const WORDS = [
   { w:'מימון', c:'roots', l:1 }, { w:'כהן', c:'roots', l:1 },
   { w:'סבא יוסף', c:'roots', l:1 }, { w:'סבתא פורטונה', c:'roots', l:1 },
   { w:'סבא עמנואל', c:'roots', l:1 }, { w:'סבתא שרינה', c:'roots', l:1 },
+  { w:'סבא ברוך', c:'roots', l:1 }, { w:'סבתא ציפי', c:'roots', l:1 },
   { w:'מושב בן זכאי', c:'roots', l:2 }, { w:'קריית גת', c:'roots', l:2 },
   { w:'קריית ארבע', c:'roots', l:2 }, { w:"ג'רבא", c:'roots', l:3 },
   { w:'לוב', c:'roots', l:2 }, { w:'בניין 3', c:'roots', l:2 },
@@ -390,7 +398,7 @@ const WORDS = [
 
   { w:'איילת חן', c:'kids', l:1 }, { w:'טליה מימון', c:'kids', l:1 },
   { w:'מלאכי', c:'kids', l:1 }, { w:'מבשר ברוך', c:'kids', l:2 },
-  { w:'ידידיה המלך', c:'kids', l:2 }, { w:'איילה', c:'kids', l:1 },
+  { w:'ידידיה', c:'kids', l:1 }, { w:'איילה', c:'kids', l:1 },
   { w:'אביטל', c:'kids', l:1 }, { w:'תפארת ציון', c:'kids', l:2 },
   { w:'אוריה ברוך', c:'kids', l:2 }, { w:'נעמה', c:'kids', l:1 },
   { w:'שוהם', c:'kids', l:1 }, { w:'משוש יעל', c:'kids', l:2 },
@@ -428,10 +436,10 @@ const WORDS = [
 ];
 
 /* ===== מצב ===== */
-const KEY = 'alias-maimon-v1';
+const KEY = 'alias-maimon-v2';
 const COLORS = ['#e8a317','#2a5db0','#1a9191','#c43b2f','#7a9a3f','#8c5aa8'];
 const DEF = {
-  teams:['המכבים','הסביבונים'], turnSec:60, rounds:3, level:3,
+  teams:['המכבים','הסביבונים'], turnSec:60, rounds:0, level:3,
   penalty:true, sound:true, extra:'',
   cats:Object.keys(CATS).reduce((o,k)=>(o[k]=true,o),{})
 };
@@ -537,8 +545,11 @@ const LEVEL_HINT = {
 function drawSettings(){
   seg($('segTime'), [{label:'30 שניות',val:30},{label:'45',val:45},{label:'60',val:60},{label:'90',val:90}],
       S.turnSec, v => { S.turnSec = v; drawSettings(); });
-  seg($('segRounds'), [{label:'2',val:2},{label:'3',val:3},{label:'4',val:4},{label:'5',val:5}],
+  seg($('segRounds'), [{label:'עד הסוף',val:0},{label:'2 סבבים',val:2},{label:'3',val:3},{label:'4',val:4}],
       S.rounds, v => { S.rounds = v; drawSettings(); });
+  $('roundsHint').textContent = S.rounds === 0
+    ? 'משחקים עד שנגמרות כל המילים בערימה, ואז מכריזים מנצחים'
+    : 'כל קבוצה משחקת ' + S.rounds + ' תורות';
   seg($('segLevel'), [{label:'קל',val:1},{label:'בינוני',val:2},{label:'הכול',val:3}],
       S.level, v => { S.level = v; drawSettings(); });
   $('levelHint').textContent = LEVEL_HINT[S.level];
@@ -575,16 +586,16 @@ function startGame(){
   while (S.teams.length < 2) S.teams.push('קבוצה ' + (S.teams.length + 1));
   if (poolSize() < 10){ alert('בערימה פחות מעשר מילים. כדאי לסמן עוד קטגוריה או להעלות את רמת המילים.'); return; }
   save(); drawTeams();
-  G = { scores:S.teams.map(()=>0), team:0, round:1, pi:0, turn:[],
+  G = { scores:S.teams.map(()=>0), team:0, round:1, pi:0, turn:[], exhausted:false,
         pool:shuffle(allWords().filter(x => S.cats[x.c] && x.l <= S.level)) };
   ready();
 }
 function ready(){
-  $('readyRound').textContent = 'סבב ' + G.round + ' מתוך ' + S.rounds;
+  $('readyRound').textContent = S.rounds === 0 ? 'סבב ' + G.round : 'סבב ' + G.round + ' מתוך ' + S.rounds;
   $('readyTeam').textContent = S.teams[G.team];
   show('s-ready');
 }
-function nextWord(){ if (G.pi >= G.pool.length){ shuffle(G.pool); G.pi = 0; } return G.pool[G.pi++]; }
+function nextWord(){ if (G.pi >= G.pool.length){ G.exhausted = true; shuffle(G.pool); G.pi = 0; } return G.pool[G.pi++]; }
 
 function startTurn(){
   G.turn = []; G.current = nextWord(); G.left = S.turnSec * 10;
@@ -665,16 +676,17 @@ function order(){ return S.teams.map((n,i)=>({ n:n, p:G.scores[i], i:i })).sort(
 function scoreRows(o){
   const top = Math.max(1, o[0].p);
   return o.map((t, i) =>
-    '<div class="sc' + (i === 0 && t.p > 0 ? ' lead' : '') + '">' +
+    '<div class="sc' + (i === 0 && t.p > 0 && !(o[1] && o[1].p === t.p) ? ' lead' : '') + '">' +
     '<span class="fill" style="width:' + Math.max(0, 100 * t.p / top) + '%"></span>' +
     '<span class="dot" style="background:' + color(t.i) + '">' + esc(initial(t.n)) + '</span>' +
     '<span class="nm">' + esc(t.n) + '</span>' +
-    (i === 0 && t.p > 0 ? '<span class="crown">👑</span>' : '') +
+    (i === 0 && t.p > 0 && !(o[1] && o[1].p === t.p) ? '<span class="crown">👑</span>' : '') +
     '<span class="pts">' + t.p + '</span></div>').join('');
 }
 function renderScore(endOfRound){
-  const done = G.round > S.rounds, o = order();
-  $('scKicker').textContent = done ? 'סיימנו' : 'סבב ' + Math.min(G.round, S.rounds) + ' מתוך ' + S.rounds;
+  const done = S.rounds === 0 ? (!!G.exhausted && endOfRound) : (G.round > S.rounds), o = order();
+  $('scKicker').textContent = done ? 'סיימנו'
+    : (S.rounds === 0 ? 'סבב ' + G.round : 'סבב ' + Math.min(G.round, S.rounds) + ' מתוך ' + S.rounds);
   $('scTitle').textContent = done ? 'הניקוד הסופי' : (endOfRound ? 'סוף הסבב' : 'הניקוד עד כה');
   $('scList').innerHTML = scoreRows(o);
   $('scNext').textContent = done ? 'לסיום' : 'לתור של ' + S.teams[G.team];
@@ -718,7 +730,7 @@ function wire(){
   $('btnHit').onclick = () => mark(true);
   $('btnSkip').onclick = () => mark(false);
   $('rvNext').onclick = closeTurn;
-  $('again').onclick = () => { G.round=1; G.team=0; G.scores=S.teams.map(()=>0); shuffle(G.pool); G.pi=0; ready(); };
+  $('again').onclick = () => { G.round=1; G.team=0; G.scores=S.teams.map(()=>0); shuffle(G.pool); G.pi=0; G.exhausted=false; ready(); };
   $('reset').onclick = () => { clearInterval(tick); show('s-home'); };
   document.addEventListener('keydown', e => {
     if (!$('s-play').classList.contains('active')) return;
